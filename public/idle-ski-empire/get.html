@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idle Ski Empire: Resort Tycoon — App Store &amp; Google Play</title>
+<meta name="description" content="Idle Ski Empire: Resort Tycoon. Free on iPhone, iPad and Android.">
+<meta property="og:title" content="Idle Ski Empire: Resort Tycoon">
+<meta property="og:description" content="Free on iPhone, iPad and Android.">
+<meta property="og:image" content="https://alisterflandrinck.fr/idle-ski-empire/get-fichiers/station.jpg">
+<meta name="robots" content="index,follow">
+<!--
+  Lien unique du jeu (08/12/2026, propriétaire : « un lien de redirection qui selon l'appareil redirige vers app store ou playstore »),
+  servi à https://alisterflandrinck.fr/idle-ski-empire/get et à https://alisterflandrinck.fr/ski.
+  Un iPhone, un iPad ou un téléphone Android ne voit jamais cette page : next.config.ts le renvoie tout de suite vers son store
+  (redirects, d'après l'en-tête User-Agent). Cette page est le secours : ordinateur, appareil inconnu, et iPad qui se présente
+  comme un Mac (reconnu ici par le script). Français si le navigateur est en français, anglais sinon.
+  Badges officiels d'Apple et de Google, non modifiés.
+-->
+<script>
+  var APPLE = "https://apps.apple.com/app/id6831555717";
+  var PLAY = "https://play.google.com/store/apps/details?id=com.alisterflandrinck.skiresorttycoon";
+  (function () {
+    var ua = navigator.userAgent || "";
+    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) location.replace(APPLE);
+    else if (/Android/.test(ua)) location.replace(PLAY);
+  })();
+</script>
+<style>
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; color:#fff; background:#1a2266; font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+         display:flex; align-items:center; justify-content:center; }
+  .fond { position:fixed; inset:0; background:url("/idle-ski-empire/get-fichiers/station.jpg") center 30% / cover no-repeat; }
+  .fond::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(30,42,120,.35) 0%, rgba(26,34,102,.80) 55%, #161d5c 100%); }
+  main { position:relative; width:100%; max-width:34rem; padding:2rem 1.25rem; text-align:center; }
+  img.logo { width:min(78%, 21rem); height:auto; filter:drop-shadow(0 .5rem 1rem rgba(8,14,60,.55)); }
+  h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  p.promesse { margin:1.2rem 0 .2rem; font-size:1.3rem; font-weight:700; text-shadow:0 2px 6px rgba(8,14,60,.7); }
+  p.gratuit { margin:0 0 1.6rem; color:#ffd626; font-weight:700; text-shadow:0 2px 6px rgba(8,14,60,.7); }
+  .stores { display:flex; flex-wrap:wrap; gap:.9rem; justify-content:center; align-items:center; }
+  .stores a { display:block; border-radius:.6rem; }
+  .stores a:focus-visible { outline:3px solid #ffd626; outline-offset:3px; }
+  .stores img { display:block; height:3.6rem; width:auto; }
+  footer { margin-top:2rem; font-size:.9rem; }
+  footer a { color:#d6e4ff; }
+  html:not([lang="fr"]) .fr { display:none !important; }
+  html[lang="fr"] .en { display:none !important; }
+</style>
+</head>
+<body>
+<div class="fond" aria-hidden="true"></div>
+<main>
+  <h1>Idle Ski Empire: Resort Tycoon</h1>
+  <img class="logo" src="/idle-ski-empire/get-fichiers/logo.png" alt="Idle Ski Empire" width="560" height="277">
+  <p class="promesse en">Bring an abandoned ski resort back to life.</p>
+  <p class="promesse fr">Redonne vie à une station de ski abandonnée.</p>
+  <p class="gratuit en">Free on iPhone, iPad and Android</p>
+  <p class="gratuit fr">Gratuit sur iPhone, iPad et Android</p>
+  <div class="stores">
+    <a id="lien-apple" href="https://apps.apple.com/app/id6831555717">
+      <img class="en" src="/idle-ski-empire/get-fichiers/app-store-en.png" alt="Download on the App Store">
+      <img class="fr" src="/idle-ski-empire/get-fichiers/app-store-fr.png" alt="Télécharger dans l'App Store">
+    </a>
+    <a id="lien-play" href="https://play.google.com/store/apps/details?id=com.alisterflandrinck.skiresorttycoon">
+      <img class="en" src="/idle-ski-empire/get-fichiers/google-play-en.png" alt="Get it on Google Play">
+      <img class="fr" src="/idle-ski-empire/get-fichiers/google-play-fr.png" alt="Disponible sur Google Play">
+    </a>
+  </div>
+  <footer>
+    <a class="en" href="/idle-ski-empire/support#en">Support</a>
+    <a class="fr" href="/idle-ski-empire/support">Assistance</a>
+  </footer>
+</main>
+<script>
+  if (/^fr\b/i.test(navigator.language || "")) document.documentElement.lang = "fr";
+</script>
+</body>
+</html>
