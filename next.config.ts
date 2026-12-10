@@ -33,6 +33,11 @@ const nextConfig: NextConfig = {
       { source: "/cartons/privacy", destination: "/cartons/privacy.html" },
       { source: "/cartons/terms", destination: "/cartons/terms.html" },
       { source: "/cartons/support", destination: "/cartons/support.html" },
+      // Magma : Puzzle des Lavi (10/12/2026) : accueil, confidentialité, conditions et assistance, pages statiques de public/magma/.
+      { source: "/magma", destination: "/magma/index.html" },
+      { source: "/magma/privacy", destination: "/magma/privacy.html" },
+      { source: "/magma/terms", destination: "/magma/terms.html" },
+      { source: "/magma/support", destination: "/magma/support.html" },
       // Lien unique du jeu : la page de secours (ordinateur, appareil inconnu).
       ...LIENS_JEU.map((source) => ({ source, destination: "/idle-ski-empire/get.html" })),
     ];
