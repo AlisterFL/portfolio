@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartons ! — Assistance / Support</title>
+<meta name="description" content="Assistance (FR) et Support (EN) du jeu Cartons !">
+<meta name="robots" content="index,follow">
+<style>
+  :root { --bg:#ffffff; --fg:#1d2733; --muted:#566574; --line:#d6dee8; --accent:#0b5cad; --soft:#f3f7fb; --mark:#fff2b3; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#10161d; --fg:#e6edf3; --muted:#9aa9b8; --line:#2a3846; --accent:#6db3f2; --soft:#17212b; --mark:#5b4b00; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  header, main, footer { max-width:46rem; margin:0 auto; padding:0 1rem; }
+  header { padding-top:1.5rem; padding-bottom:.5rem; border-bottom:1px solid var(--line); }
+  header p { margin:.2rem 0; color:var(--muted); font-size:.95rem; }
+  nav.lang { display:flex; gap:.5rem; margin:.8rem 0 1rem; }
+  nav.lang a { display:inline-block; padding:.35rem .9rem; border:1px solid var(--line); border-radius:999px; color:var(--fg); text-decoration:none; font-weight:600; font-size:.95rem; }
+  nav.lang a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  /* Langue par défaut : français. #en en tête de page (cible) passe en anglais. */
+  .anchor { position:absolute; top:0; height:0; width:0; overflow:hidden; }
+  .en { display:none; }
+  #en:target ~ main .fr { display:none; }
+  #en:target ~ main .en { display:block; }
+  #en:target ~ footer .fr { display:none; }
+  #en:target ~ footer .en { display:block; }
+  #en:target ~ header nav.lang a[href="#en"], #fr:target ~ header nav.lang a[href="#fr"] { background:var(--accent); color:#fff; border-color:var(--accent); }
+  :root:not(:has(#en:target)) nav.lang a[href="#fr"] { background:var(--accent); color:#fff; border-color:var(--accent); }
+  h1 { font-size:1.6rem; line-height:1.25; margin:1.2rem 0 .4rem; }
+  h2 { font-size:1.2rem; line-height:1.3; margin:2rem 0 .5rem; padding-top:.2rem; border-top:1px solid var(--line); }
+  p { margin:.6rem 0; }
+  ul { margin:.6rem 0; padding-left:1.3rem; }
+  li { margin:.3rem 0; }
+  a { color:var(--accent); text-underline-offset:2px; }
+  code { background:var(--soft); padding:.05rem .3rem; border-radius:4px; font-size:.92em; }
+  mark { background:var(--mark); color:inherit; padding:0 .2rem; border-radius:3px; }
+  .tw { overflow-x:auto; margin:.8rem 0; }
+  table { border-collapse:collapse; width:100%; min-width:30rem; font-size:.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:.5rem .6rem; border:1px solid var(--line); }
+  th { background:var(--soft); }
+  footer { padding-top:1.5rem; padding-bottom:3rem; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<span class="anchor" id="fr"></span><span class="anchor" id="en"></span>
+<header>
+  <p>Cartons !</p>
+  <nav class="lang" aria-label="Langue / Language">
+    <a href="#fr" hreflang="fr" lang="fr">Français</a>
+    <a href="#en" hreflang="en" lang="en">English</a>
+  </nav>
+</header>
+<main>
+<article class="fr" lang="fr">
+<h1>Assistance — Cartons !</h1>
+<p>Une question, un bug, une idée ? Écris à <a href="mailto:alisterflandrinck@gmail.com">alisterflandrinck@gmail.com</a> en indiquant ton téléphone (modèle et version du système) et ce qui s'est passé. Réponse en quelques jours.</p>
+<h2>Questions fréquentes</h2>
+<h3>Comment restaurer mes achats ?</h3><p>Dans le jeu : Boutique › « Restaurer mes achats ». Utilise le même compte Google ou Apple que lors de l'achat. Les packs de gemmes sont consommés à l'achat et ne se restaurent pas.</p>
+<h3>Comment retirer les publicités ?</h3><p>Achète « Sans publicités » dans la Boutique : plus d'écrans publicitaires entre les niveaux. Les vidéos récompensées restent facultatives.</p>
+<h3>Ma partie a disparu</h3><p>La partie est enregistrée sur ton appareil seulement : elle disparaît si tu désinstalles le jeu ou effaces ses données. Il n'y a pas de compte ni de sauvegarde en ligne.</p>
+<h3>Je veux un remboursement</h3><p>Les paiements sont gérés par Google (<a href="https://support.google.com/googleplay/answer/2479637">aide Google Play</a>) ou Apple (<a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>).</p>
+<h3>Publicités et données</h3><p>Voir la <a href="/cartons/privacy">politique de confidentialité</a> et les <a href="/cartons/terms">conditions d'utilisation</a>.</p>
+</article>
+<article class="en" lang="en">
+<h1>Support — Cartons !</h1>
+<p>A question, a bug, an idea? Write to <a href="mailto:alisterflandrinck@gmail.com">alisterflandrinck@gmail.com</a> with your phone (model and system version) and what happened. Replies within a few days.</p>
+<h2>FAQ</h2>
+<h3>How do I restore my purchases?</h3><p>In the game: Shop › “Restore purchases”. Use the same Google or Apple account as when you bought. Gem packs are consumed on purchase and cannot be restored.</p>
+<h3>How do I remove ads?</h3><p>Buy “No ads” in the Shop: no more ad screens between levels. Rewarded videos stay optional.</p>
+<h3>My progress is gone</h3><p>Progress is stored on your device only: it disappears if you uninstall the game or clear its data. There is no account or online backup.</p>
+<h3>I want a refund</h3><p>Payments are handled by Google (<a href="https://support.google.com/googleplay/answer/2479637">Google Play help</a>) or Apple (<a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>).</p>
+<h3>Ads and data</h3><p>See the <a href="/cartons/privacy">privacy policy</a> and the <a href="/cartons/terms">terms of use</a>.</p>
+</article>
+</main>
+<footer>
+<p class="fr">Cartons ! · Assistance · Alister Flandrinck, entrepreneur individuel (micro-entrepreneur), SIRET 978 868 602 00019, 6 Domaine des Genêts, 59285 Arneke, France</p>
+<p class="en">Cartons ! · Support · Alister Flandrinck, sole trader (micro-entrepreneur), SIRET 978 868 602 00019, 6 Domaine des Genêts, 59285 Arneke, France</p>
+</footer>
+</body>
+</html>

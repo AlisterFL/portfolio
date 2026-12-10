@@ -29,6 +29,10 @@ const nextConfig: NextConfig = {
       { source: "/idle-ski-empire/privacy", destination: "/idle-ski-empire/privacy.html" },
       // Page d'assistance du jeu (URL d'assistance de la fiche App Store), servie de même.
       { source: "/idle-ski-empire/support", destination: "/idle-ski-empire/support.html" },
+      // Cartons ! : politique de confidentialité, conditions d'utilisation et assistance (pages statiques autonomes, 10/12/2026).
+      { source: "/cartons/privacy", destination: "/cartons/privacy.html" },
+      { source: "/cartons/terms", destination: "/cartons/terms.html" },
+      { source: "/cartons/support", destination: "/cartons/support.html" },
       // Lien unique du jeu : la page de secours (ordinateur, appareil inconnu).
       ...LIENS_JEU.map((source) => ({ source, destination: "/idle-ski-empire/get.html" })),
     ];
