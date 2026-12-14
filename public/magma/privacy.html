@@ -6,7 +6,7 @@
 <title>Magma : Puzzle des Lavi — Politique de confidentialité / Privacy Policy</title>
 <meta name="description" content="Politique de confidentialité (FR) et Privacy Policy (EN) du jeu Magma : Puzzle des Lavi.">
 <meta name="robots" content="index,follow">
-<!-- Page statique autonome, sans script ni ressource externe. Langue : ancre #fr / #en (CSS seulement). Source : Documentation/Stores/site/generer.py du projet Magma. -->
+<!-- Page statique autonome, sans ressource externe. Langue : ancre #fr / #en (CSS seulement). Source : Documentation/Stores/site/generer.py du projet Magma. -->
 <style>
   :root { --bg:#fffaf0; --fg:#3a2a1a; --muted:#7a6650; --line:#f0d9b0; --accent:#d9560b; --soft:#fff1d6; }
   * { box-sizing:border-box; }
@@ -34,6 +34,9 @@
   th, td { text-align:left; vertical-align:top; padding:.5rem .6rem; border:1px solid var(--line); }
   th { background:var(--soft); }
   footer { padding-top:1.5rem; padding-bottom:3rem; color:var(--muted); font-size:.9rem; }
+  .dls { display:flex; gap:.6rem; flex-wrap:wrap; margin:1rem 0; }
+  .dl { display:inline-block; padding:.7rem 1.2rem; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; text-decoration:none; }
+  .dl.off { background:#e8dcc6; color:var(--muted); font-weight:600; }
   .carte { background:var(--soft); border:1px solid var(--line); border-radius:14px; padding:1rem 1.2rem; margin:1rem 0; }
 </style>
 </head>
@@ -55,7 +58,7 @@
 <article class="fr" lang="fr">
 
 <h1>Politique de confidentialité — Magma : Puzzle des Lavi</h1>
-<p><strong>Dernière mise à jour : 10 décembre 2026</strong></p>
+<p><strong>Dernière mise à jour : 14 décembre 2026</strong></p>
 
 <h2>1. Qui est responsable ?</h2>
 <p>Le jeu « Magma : Puzzle des Lavi » (« le jeu ») est édité par <strong>Alister Flandrinck, entrepreneur individuel (micro-entrepreneur), SIRET 978 868 602 00019, 6 Domaine des Genêts, 59285 Arneke, France</strong>.</p>
@@ -63,11 +66,11 @@
 
 <h2>2. En bref</h2>
 <ul>
-<li><strong>Pas de compte, pas de serveur du développeur.</strong> Le jeu n'a pas de compte joueur et le développeur n'exploite aucun serveur : il ne reçoit aucune donnée qui t'identifie. Le <strong>classement</strong> (facultatif) est tenu par Apple (Game Center) ou Google (Google Play Jeux), avec ton compte Apple ou Google.</li>
+<li><strong>Pas de compte joueur.</strong> Le développeur n'exploite qu'un petit serveur, utilisé seulement pour le <strong>parrainage, la liste d'amis et les cadeaux de vies</strong> (section 5 quater) : il reçoit un identifiant aléatoire, ton code d'invitation, ton niveau et ton profil anonyme, jamais ton nom, ton e-mail ni ton identifiant publicitaire. Le <strong>classement</strong> (facultatif) est tenu par Apple (Game Center) ou Google (Google Play Jeux), avec ton compte Apple ou Google.</li>
 <li>Ta progression reste <strong>sur ton appareil</strong>.</li>
 <li>Le jeu est gratuit et affiche des <strong>publicités de Google AdMob</strong> (vidéos facultatives contre une récompense, et publicités plein écran entre certains niveaux, que l'achat « Sans pub » supprime). Google peut traiter des données de ton appareil pour cela, selon tes choix.</li>
 <li>Les <strong>achats intégrés</strong> (facultatifs) sont traités par Apple ou Google.</li>
-<li>Pas de position, de contacts, de photos, de caméra, de micro, de notifications, d'iCloud. Game Center ou Google Play Jeux ne servent que si tu ouvres le classement. Des statistiques d'usage anonymes (sans identifiant) aident à améliorer le jeu.</li>
+<li>Pas de position, de contacts, de photos, de caméra, de micro, d'iCloud. Notifications : seulement des <strong>rappels locaux facultatifs</strong> (cadeau du jour, vies rechargées…) programmés sur ton téléphone, sans serveur ; la cloche du jeu ou les réglages du téléphone les coupent. Game Center ou Google Play Jeux ne servent que si tu ouvres le classement. Des statistiques d'usage (avec un identifiant aléatoire propre à l'installation, sans nom ni compte) aident à améliorer le jeu.</li>
 </ul>
 
 <h2>3. Ce qui est enregistré sur ton appareil</h2>
@@ -98,17 +101,28 @@
 <li><strong>Ne pas participer</strong> : ne touche pas la coupe, ou désactive Game Center (iPhone : Réglages › Game Center) ou déconnecte-toi de Google Play Jeux. Tu peux gérer ou supprimer tes scores depuis les réglages Game Center ou l'appli Google Play Jeux.</li>
 </ul>
 
-<h2>5 ter. Statistiques d'usage anonymes (Aptabase)</h2>
-<p>Pour savoir quels niveaux sont trop durs ou trop faciles et corriger les problèmes, le jeu envoie des <strong>statistiques d'usage anonymes</strong> à <strong>Aptabase</strong> (Aptabase, service open source hébergé dans l'Union européenne, aptabase.com).</p>
+<h2>5 ter. Statistiques d'usage anonymes (PostHog)</h2>
+<p>Pour savoir quels niveaux sont trop durs ou trop faciles et corriger les problèmes, le jeu envoie des <strong>statistiques d'usage</strong> à <strong>PostHog</strong> (PostHog, Inc., hébergé dans l'Union européenne, à Francfort, posthog.com). PostHog agit comme sous-traitant : il ne réutilise pas ces données.</p>
 <ul>
-<li><strong>Ce qui est envoyé</strong> : des événements de jeu (lancement du jeu, niveau commencé, réussi ou raté avec son numéro et son nombre d'étoiles, achat effectué avec le nom du produit, vidéo récompensée vue, ouverture du classement), ainsi que le système et sa version, le modèle d'appareil, la langue et la version du jeu. Le pays est déduit par Aptabase de l'adresse IP, qui n'est pas conservée.</li>
-<li><strong>Ce qui n'est pas envoyé</strong> : aucun nom, e-mail, compte, identifiant publicitaire, identifiant d'appareil ni cookie. Aptabase ne suit pas les joueurs d'une session à l'autre et ne peut pas les identifier ; ces statistiques ne sont donc pas des données personnelles et ne servent à aucun suivi publicitaire.</li>
-<li><strong>Pourquoi</strong> : équilibrer la difficulté, repérer les bugs et comprendre ce qui plaît. Les données ne sont ni vendues ni utilisées pour la publicité.</li>
-<li><strong>Désactiver</strong> : utiliser le jeu hors connexion empêche tout envoi.</li>
+<li><strong>Ce qui est envoyé</strong> : des événements de jeu : lancement du jeu (avec le nombre de jours écoulés depuis la première ouverture, le niveau atteint et si un achat a déjà été fait), niveau commencé, réussi, raté ou quitté (avec son numéro, le nombre d'étoiles, le nombre d'essais, la durée de la partie et le nombre d'outils utilisés), outil utilisé, écran « plus de vies », choix fait après un échec (réessayer, continuer, carte…), offre affichée, gemmes dépensées (pour quoi et combien), objet de personnalisation acheté, ouverture de la boutique, pub demandée, vue ou indisponible, résultat du consentement aux pubs, cadeau quotidien récupéré, tutoriel commencé, terminé ou quitté, achat lancé, réussi ou annulé avec le nom du produit et son prix, réglages sons / musique / rappels, ainsi que quelques mesures techniques (images par seconde en fin de partie, court message d'erreur d'une pub qui ne se charge pas) et, au lancement, le nombre d'étoiles et de gemmes possédées, ouverture du classement ou de la liste d'amis, partage d'une invitation, résultat d'une saisie de code, vie offerte, revenu estimé d'une pub affichée (montant fourni par la régie publicitaire), indicateur « le jeu s'est arrêté brutalement la dernière fois » avec le dernier niveau en cours : sans aucun code ni nom ; ainsi que le système et sa version, le modèle d'appareil, la langue et la version du jeu. Le pays est déduit de l'adresse IP, qui n'est pas conservée.</li>
+<li><strong>Identifiant</strong> : un <strong>identifiant aléatoire propre à l'installation</strong> est créé au premier lancement et conservé sur ton appareil. Il permet de compter les joueurs distincts et de savoir combien reviennent. Ce n'est ni l'identifiant publicitaire, ni un identifiant de ton appareil, ni lié à un compte, à ton nom ou à ton e-mail ; il disparaît quand tu désinstalles le jeu.</li>
+<li><strong>Ce qui n'est pas envoyé</strong> : aucun nom, e-mail, compte, identifiant publicitaire, identifiant de l'appareil ni cookie. L'adresse IP n'est pas conservée par PostHog. Ces statistiques ne servent à aucun suivi publicitaire et ne sont pas croisées avec d'autres applications.</li>
+<li><strong>Pourquoi</strong> : équilibrer la difficulté, repérer les bugs et comprendre ce qui plaît (intérêt légitime). Les données ne sont ni vendues ni utilisées pour la publicité.</li>
+<li><strong>Désactiver</strong> : utiliser le jeu hors connexion empêche tout envoi ; désinstaller le jeu supprime l'identifiant. Pour demander l'effacement des statistiques liées à ton identifiant, écris à l'adresse de contact indiquée au chapitre 1.</li>
+</ul>
+
+<h2>5 quater. Parrainage, amis et cadeaux de vies</h2>
+<p>Ces fonctions sont <strong>facultatives</strong> : le jeu se joue en entier sans les utiliser. Elles passent par un petit serveur exploité par le développeur (hébergé par Cloudflare), nécessaire pour vérifier qu'un ami a atteint un niveau et pour échanger des vies.</p>
+<ul>
+<li><strong>Ce qui est envoyé</strong> : un <strong>identifiant aléatoire</strong> créé par le jeu (il ne correspond à aucun compte et n'est lié ni à ton nom, ni à ton e-mail, ni à ton appareil), ton <strong>code d'invitation</strong> à 6 caractères, ton <strong>niveau maximum</strong>, ton <strong>profil anonyme</strong> (deux numéros qui forment un nom du genre « Lavi Joyeux » et un numéro qui code l'apparence de ton personnage : expression, couleur, ornement et accessoire choisis dans le jeu, jamais de texte saisi), le code d'un ami quand tu le saisis, et tes envois de vies.</li>
+<li><strong>Ce que voient tes amis</strong> : ton nom et ton personnage générés, ton niveau, et si tu as offert une vie. Ils ne voient ni ton identifiant, ni rien de personnel. Il n'y a ni messagerie, ni pseudo libre.</li>
+<li><strong>Ce qui est conservé sur le serveur</strong> : ces informations, ainsi que la liste de tes amis (identifiants aléatoires), le nombre de récompenses déjà versées et les vies offertes en attente, tant que le service existe.</li>
+<li><strong>Ce qui n'est pas envoyé</strong> : aucun nom réel, e-mail, numéro de téléphone, contact, position, identifiant publicitaire ou identifiant d'appareil.</li>
+<li><strong>Désactiver</strong> : ne pas ouvrir le bouton « amis » et ne saisir aucun code. Supprimer l'application supprime l'identifiant local ; pour effacer aussi les données du serveur, écris-nous à alisterflandrinck@gmail.com avec ton code d'invitation.</li>
 </ul>
 
 <h2>6. Ce que le jeu ne fait pas</h2>
-<p>Le jeu n'utilise ni ta position, ni tes contacts, ni tes photos, ni la caméra, ni le micro, ni ton identité. Il n'a pas de messagerie, de chat ni de contenu créé par les joueurs, pas de notifications, pas d'iCloud, aucun suivi publicitaire ni identification des joueurs (seulement les statistiques anonymes décrites ci-dessus), et aucun lien vers des sites externes en dehors de cette politique, des conditions et de la page d'assistance.</p>
+<p>Le jeu n'utilise ni ta position, ni tes contacts, ni tes photos, ni la caméra, ni le micro, ni ton identité. Il n'a pas de messagerie, de chat ni de contenu créé par les joueurs (les profils sont générés, jamais saisis), pas de notification envoyée par un serveur (seulement des rappels locaux facultatifs), pas d'iCloud, aucun suivi publicitaire ni identification des joueurs (seulement les statistiques d'usage et l'identifiant aléatoire du parrainage décrits ci-dessus), et aucun lien vers des sites externes en dehors de cette politique, des conditions et de la page d'assistance.</p>
 
 <h2>7. Pourquoi (finalités) et sur quelle base légale (RGPD)</h2>
 <div class="tw"><table>
@@ -116,7 +130,8 @@
 <tr><td>Sauvegarde locale et réglages</td><td>Faire fonctionner le jeu</td><td>Données restant sur ton appareil, non transmises au développeur</td></tr>
 <tr><td>Achats intégrés</td><td>Te donner ce que tu as acheté</td><td>Exécution de l'achat que tu as demandé ; le paiement est traité par Apple ou Google sous leur responsabilité</td></tr>
 <tr><td>Classement (facultatif)</td><td>Afficher ton total d'étoiles dans le classement mondial</td><td>Ta demande : le classement ne s'ouvre et ne reçoit ton score que si tu touches la coupe ; il est géré par Apple ou Google sous leur responsabilité</td></tr>
-<tr><td>Statistiques d'usage anonymes</td><td>Améliorer le jeu (difficulté, bugs)</td><td>Intérêt légitime : données anonymes, sans identifiant, qui ne permettent pas de te reconnaître</td></tr>
+<tr><td>Parrainage, amis et cadeaux de vies (facultatif)</td><td>Vérifier qu'un ami a atteint un niveau, afficher tes amis, échanger des vies</td><td>Ta demande : ces fonctions ne s'activent que si tu ouvres le bouton « amis » ou saisis un code ; données limitées à un identifiant aléatoire, un niveau et un profil généré</td></tr>
+<tr><td>Statistiques d'usage (PostHog)</td><td>Améliorer le jeu (difficulté, bugs)</td><td>Intérêt légitime : données pseudonymes (identifiant aléatoire par installation, sans nom ni compte) qui ne permettent pas de te reconnaître</td></tr>
 <tr><td>Publicités non personnalisées</td><td>Financer le jeu</td><td>Dans l'EEE, au Royaume-Uni et en Suisse : tes choix dans le formulaire de consentement de Google ; ailleurs : intérêt légitime, selon la politique de Google</td></tr>
 <tr><td>Publicités personnalisées, identifiant publicitaire</td><td>Financer le jeu avec des publicités adaptées</td><td>Ton consentement (formulaire UMP et, sur iPhone et iPad, fenêtre « Autoriser le suivi »), retirable à tout moment</td></tr>
 </table></div>
@@ -142,7 +157,7 @@
 <p>Le jeu n'a pas de compte : il n'y a donc pas de compte à supprimer. Tes scores de classement se gèrent auprès d'Apple (Game Center) ou de Google (Google Play Jeux).</p>
 
 <h2>11. Enfants</h2>
-<p>Le jeu n'est pas destiné aux enfants de moins de 13 ans en tant que public cible et n'est dans aucune catégorie « Enfants » ou « Famille » de l'App Store ni de Google Play. Il ne demande pas l'âge et ne collecte sciemment aucune donnée personnelle d'enfant : il n'a pas de compte, pas de messagerie et n'envoie aucun identifiant au développeur (le classement, facultatif, est géré par Apple ou Google). Les publicités sont limitées aux contenus tout public. Les achats passent par Apple ou Google, dont les contrôles parentaux permettent de les bloquer. Si tu es parent et penses qu'un enfant a donné des informations, écris-nous.</p>
+<p>Le jeu n'est pas destiné aux enfants de moins de 13 ans en tant que public cible et n'est dans aucune catégorie « Enfants » ou « Famille » de l'App Store ni de Google Play. Il ne demande pas l'âge et ne collecte sciemment aucune donnée personnelle d'enfant : il n'a pas de compte, pas de messagerie, aucun texte saisi par les joueurs, et son seul identifiant (aléatoire, pour le parrainage et les amis facultatifs) ne permet pas de savoir qui est le joueur (le classement, facultatif, est géré par Apple ou Google). Les publicités sont limitées aux contenus tout public. Les achats passent par Apple ou Google, dont les contrôles parentaux permettent de les bloquer. Si tu es parent et penses qu'un enfant a donné des informations, écris-nous.</p>
 
 <h2>12. Sécurité</h2>
 <p>Le développeur ne stocke lui-même aucune donnée : il n'y a pas de base de données à protéger de son côté. Les échanges avec Google et les magasins passent par des connexions chiffrées (HTTPS).</p>
@@ -157,7 +172,7 @@
 <article class="en" lang="en">
 
 <h1>Privacy Policy — Magma : Puzzle des Lavi</h1>
-<p><strong>Last updated: December 10, 2026</strong></p>
+<p><strong>Last updated: December 14, 2026</strong></p>
 
 <h2>1. Who is responsible?</h2>
 <p>The game “Magma : Puzzle des Lavi” (“the game”) is published by <strong>Alister Flandrinck, sole proprietor (micro-entrepreneur), SIRET 978 868 602 00019, 6 Domaine des Genêts, 59285 Arneke, France</strong>.</p>
@@ -165,11 +180,11 @@
 
 <h2>2. In short</h2>
 <ul>
-<li><strong>No account, no developer server.</strong> The game has no player account and the developer runs no server: no data that identifies you reaches the developer. The optional <strong>leaderboard</strong> is run by Apple (Game Center) or Google (Google Play Games), with your Apple or Google account.</li>
+<li><strong>No player account.</strong> The developer runs only a small server, used just for <strong>referrals, the friends list and gifted lives</strong> (section 5c): it receives a random identifier, your invitation code, your level and your anonymous profile, never your name, email or advertising identifier. The optional <strong>leaderboard</strong> is run by Apple (Game Center) or Google (Google Play Games), with your Apple or Google account.</li>
 <li>Your progress stays <strong>on your device</strong>.</li>
 <li>The game is free and shows <strong>Google AdMob ads</strong> (optional videos in exchange for a reward, and full-screen ads between some levels, which the “No ads” purchase removes). Google may process data from your device for this, depending on your choices.</li>
 <li><strong>In-app purchases</strong> (optional) are processed by Apple or Google.</li>
-<li>No location, contacts, photos, camera, microphone, notifications, or iCloud. Game Center or Google Play Games are used only if you open the leaderboard. Anonymous usage statistics (no identifier) help improve the game.</li>
+<li>No location, contacts, photos, camera, microphone, or iCloud. Notifications: only <strong>optional local reminders</strong> (daily gift, lives refilled…) scheduled on your phone, with no server; the in-game bell or your phone settings turn them off. Game Center or Google Play Games are used only if you open the leaderboard. Anonymous usage statistics (no identifier) help improve the game.</li>
 </ul>
 
 <h2>3. What is stored on your device</h2>
@@ -200,24 +215,36 @@
 <li><strong>Opting out</strong>: do not tap the trophy, or turn off Game Center (iPhone: Settings › Game Center) or sign out of Google Play Games. You can manage or delete your scores from Game Center settings or the Google Play Games app.</li>
 </ul>
 
-<h2>5b. Anonymous usage statistics (Aptabase)</h2>
-<p>To find out which levels are too hard or too easy and to fix problems, the game sends <strong>anonymous usage statistics</strong> to <strong>Aptabase</strong> (an open-source service hosted in the European Union, aptabase.com).</p>
+<h2>5b. Usage statistics (PostHog)</h2>
+<p>To find out which levels are too hard or too easy and to fix problems, the game sends <strong>usage statistics</strong> to <strong>PostHog</strong> (PostHog, Inc., hosted in the European Union, in Frankfurt, posthog.com). PostHog acts as a processor: it does not reuse this data.</p>
 <ul>
-<li><strong>What is sent</strong>: game events (game launched, level started, won or failed with its number and star count, purchase made with the product name, rewarded video watched, leaderboard opened), plus the operating system and version, device model, language and game version. Aptabase infers the country from the IP address, which is not stored.</li>
-<li><strong>What is not sent</strong>: no name, email, account, advertising identifier, device identifier or cookie. Aptabase does not follow players from one session to the next and cannot identify them; these statistics are therefore not personal data and are not used for advertising tracking.</li>
-<li><strong>Why</strong>: balancing difficulty, spotting bugs and understanding what players enjoy. The data is neither sold nor used for advertising.</li>
-<li><strong>Turning it off</strong>: playing offline prevents anything from being sent.</li>
+<li><strong>What is sent</strong>: game events: game launched (with the number of days since first opening, the level reached and whether a purchase was already made), level started, won, failed or quit (with its number, star count, number of attempts, length of the game and number of tools used), tool used, “out of lives” screen, choice made after a failure (retry, continue, map…), offer shown, gems spent (on what and how many), customization item bought, shop opened, ad requested, watched or unavailable, result of the ad consent, daily gift collected, tutorial started, completed or quit, purchase started, completed or cancelled with the product name and its price, sound / music / reminders settings, plus a few technical measurements (frames per second at the end of a game, a short error message when an ad fails to load) and, at launch, the number of stars and gems owned, leaderboard or friends list opened, invitation shared, result of a code entry, life given, estimated revenue of an ad shown (amount provided by the ad network), a “the game stopped abruptly last time” flag with the level being played: never with any code or name; plus the operating system and version, device model, language and game version. The country is inferred from the IP address, which is not stored.</li>
+<li><strong>Identifier</strong>: a <strong>random identifier specific to this installation</strong> is created at first launch and kept on your device. It lets us count distinct players and see how many come back. It is not the advertising identifier, not an identifier of your device, and not linked to an account, your name or your email; it disappears when you uninstall the game.</li>
+<li><strong>What is not sent</strong>: no name, email, account, advertising identifier, device identifier or cookie. PostHog does not keep the IP address. These statistics are not used for advertising tracking and are not combined with other apps.</li>
+<li><strong>Why</strong>: balancing difficulty, spotting bugs and understanding what players enjoy (legitimate interest). The data is neither sold nor used for advertising.</li>
+<li><strong>Turning it off</strong>: playing offline prevents anything from being sent; uninstalling the game deletes the identifier. To ask for the statistics linked to your identifier to be erased, write to the contact address in section 1.</li>
+</ul>
+
+<h2>5c. Referrals, friends and gifted lives</h2>
+<p>These features are <strong>optional</strong>: the whole game can be played without them. They use a small server run by the developer (hosted by Cloudflare), needed to check that a friend reached a level and to exchange lives.</p>
+<ul>
+<li><strong>What is sent</strong>: a <strong>random identifier</strong> created by the game (it matches no account and is linked to neither your name, your email nor your device), your 6-character <strong>invitation code</strong>, your <strong>highest level</strong>, your <strong>anonymous profile</strong> (two numbers forming a name like “Happy Lavi” and a number that encodes your character's look: expression, colour, ornament and accessory chosen in the game, never typed text), a friend's code when you enter it, and the lives you give.</li>
+<li><strong>What your friends see</strong>: your generated name and character, your level, and whether you gave a life. They see neither your identifier nor anything personal. There is no messaging and no free-text nickname.</li>
+<li><strong>What is kept on the server</strong>: this information, plus your friends list (random identifiers), the number of rewards already paid and the gifted lives waiting, for as long as the service exists.</li>
+<li><strong>What is not sent</strong>: no real name, email, phone number, contacts, location, advertising identifier or device identifier.</li>
+<li><strong>Turning it off</strong>: do not open the “friends” button and do not enter any code. Deleting the app deletes the local identifier; to also erase the server data, write to alisterflandrinck@gmail.com with your invitation code.</li>
 </ul>
 
 <h2>6. What the game does not do</h2>
-<p>The game uses no location, contacts, photos, camera, microphone or identity. It has no messaging, chat or user-generated content, no notifications, no iCloud, no advertising tracking or player identification (only the anonymous statistics described above), and no links to external sites other than this policy, the terms and the support page.</p>
+<p>The game uses no location, contacts, photos, camera, microphone or identity. It has no messaging, chat or user-generated content (profiles are generated, never typed), no server-sent notifications (only optional local reminders), no iCloud, no advertising tracking or player identification (only the usage statistics and the random referral identifier described above), and no links to external sites other than this policy, the terms and the support page.</p>
 
 <h2>7. Purposes and legal bases (GDPR)</h2>
 <div class="tw"><table>
 <tr><th>Processing</th><th>Purpose</th><th>Legal basis</th></tr>
 <tr><td>Local save and settings</td><td>Run the game</td><td>Data stays on your device, not sent to the developer</td></tr>
 <tr><td>In-app purchases</td><td>Give you what you bought</td><td>Performance of the purchase you requested; payment is handled by Apple or Google under their responsibility</td></tr>
-<tr><td>Anonymous usage statistics</td><td>Improve the game (difficulty, bugs)</td><td>Legitimate interest: anonymous data, with no identifier, that cannot be used to recognise you</td></tr>
+<tr><td>Referrals, friends and gifted lives (optional)</td><td>Check that a friend reached a level, show your friends, exchange lives</td><td>Your request: these features only start if you open the “friends” button or enter a code; data limited to a random identifier, a level and a generated profile</td></tr>
+<tr><td>Usage statistics (PostHog)</td><td>Improve the game (difficulty, bugs)</td><td>Legitimate interest: pseudonymous data (a random per-installation identifier, no name or account) that cannot be used to recognise you</td></tr>
 <tr><td>Leaderboard (optional)</td><td>Show your total stars on the worldwide leaderboard</td><td>Your request: the leaderboard only opens and receives your score if you tap the trophy; it is run by Apple or Google under their responsibility</td></tr>
 <tr><td>Non-personalized ads</td><td>Fund the game</td><td>In the EEA, UK and Switzerland: your choices in Google's consent form; elsewhere: legitimate interest, per Google's policy</td></tr>
 <tr><td>Personalized ads, advertising ID</td><td>Fund the game with relevant ads</td><td>Your consent (UMP form and, on iPhone/iPad, the “Allow tracking” prompt), withdrawable at any time</td></tr>
@@ -244,7 +271,7 @@
 <p>The game has no account, so there is no account to delete. Your leaderboard scores are managed with Apple (Game Center) or Google (Google Play Games).</p>
 
 <h2>11. Children</h2>
-<p>The game is not directed to children under 13 and is not in any “Kids” or “Family” category of the App Store or Google Play. It does not ask for age and does not knowingly collect any child's personal data: it has no account, no messaging and sends no identifier to the developer (the optional leaderboard is run by Apple or Google). Ads are limited to general-audience content. Purchases go through Apple or Google, whose parental controls can block them. If you are a parent and think a child gave information, write to us.</p>
+<p>The game is not directed to children under 13 and is not in any “Kids” or “Family” category of the App Store or Google Play. It does not ask for age and does not knowingly collect any child's personal data: it has no account, no messaging, no text typed by players, and its only identifier (random, for the optional referrals and friends) cannot tell who the player is (the optional leaderboard is run by Apple or Google). Ads are limited to general-audience content. Purchases go through Apple or Google, whose parental controls can block them. If you are a parent and think a child gave information, write to us.</p>
 
 <h2>12. Security</h2>
 <p>The developer stores no data itself: there is no database to protect on their side. Exchanges with Google and the stores use encrypted connections (HTTPS).</p>
