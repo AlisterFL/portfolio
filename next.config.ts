@@ -38,6 +38,8 @@ const nextConfig: NextConfig = {
       { source: "/magma/privacy", destination: "/magma/privacy.html" },
       { source: "/magma/terms", destination: "/magma/terms.html" },
       { source: "/magma/support", destination: "/magma/support.html" },
+      // Idle Island Empire (29/12/2026) : politique de confidentialité, page statique autonome.
+      { source: "/idle-island-empire/privacy", destination: "/idle-island-empire/privacy.html" },
       // Lien unique du jeu : la page de secours (ordinateur, appareil inconnu).
       ...LIENS_JEU.map((source) => ({ source, destination: "/idle-ski-empire/get.html" })),
     ];
