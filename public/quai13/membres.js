@@ -8,7 +8,7 @@ import { W } from '/quai13/moteur.js'
 import { tache, gerbe } from '/quai13/sang.js'
 
 const s = Math.sin, V = (x, y, z) => new T.Vector3(x, y, z)
-const CHAIR = new T.MeshStandardMaterial({ color: '#b3202c', roughness: .3, emissive: '#4a0008', emissiveIntensity: .4 }), OS = new T.MeshStandardMaterial({ color: '#f6ecd6', roughness: .5 }), TENUE = new T.MeshStandardMaterial({ color: '#27519c', roughness: .8 }), BLANC = new T.MeshStandardMaterial({ color: '#f4f4f0', roughness: .7 })
+const CHAIR = new T.MeshStandardMaterial({ color: '#b3202c', roughness: .3, emissive: '#4a0008', emissiveIntensity: .4 }), OS = new T.MeshStandardMaterial({ color: '#f6ecd6', roughness: .5 }), TENUE = new T.MeshStandardMaterial({ color: '#13694f', roughness: .8 }), BLANC = new T.MeshStandardMaterial({ color: '#f4f4f0', roughness: .7 })
 /** Ce qui manque au palier e (1 par mort dans la partie longue, 2 par mort dans la courte). Un bras reste toujours entier. */
 export function manque(e, c) { const o = c === 'G' ? 'D' : 'G', L = []; if (e >= 3) L.push(e >= 9 ? 'bras' + c : 'avant' + c); if (e >= 5) L.push((e >= 11 ? 'cuisse' : 'tibia') + o); if (e >= 7) L.push((e >= 11 ? 'cuisse' : 'tibia') + c); return L }
 

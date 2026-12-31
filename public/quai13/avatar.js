@@ -83,7 +83,7 @@ export class Perso extends THREE.Group {
     const root = this.root = cloneSkinned(gltf.scene); this.add(root)
     const col = { Pull: COLORS[a.c % 12], Peau: SKINS[a.s % 6], Cheveux: HAIRS[a.l % 10], Sourcil: new THREE.Color(HAIRS[a.l % 10]).multiplyScalar(.55).getStyle() }
     const pant = ['#3b4a78', '#5b4636', '#2f3340', '#7a5c8f'][a.c % 4]; col.Pantalon = a.o === 1 ? SKINS[a.s % 6] : pant
-    if (a.n != null) { col.Pull = '#27519c'; col.Pantalon = '#1f4284'; col.Motif = '#27519c'; col.Chaussure = '#f4f4f0' }
+    if (a.n != null) { col.Pull = '#13694f'; col.Pantalon = '#0f5c45'; col.Motif = '#13694f'; col.Chaussure = '#f4f4f0' }
     if (a.c === 0) col.Rouge = '#2f7be0'
     const hat = a.h % 11, x = a.x % 8, big = hat && hat !== 8 && hat !== 10
     const keep = new Set(['tete', 'joues', 'jambes', 'sourcils', 'yeux' + a.e % 5, 'tenue' + a.o % 3, 'bras0', 'chev' + a.k % 9, 'chap' + hat, 'acc' + x])

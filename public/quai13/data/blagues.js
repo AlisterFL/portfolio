@@ -43,7 +43,7 @@ export const BLAGUES = {
   aucun: ['Tout le monde debout ? J’avais creusé pour rien.', 'Aucun mort. Quelle soirée ratée.'],
   gagnant: ['{nom} sort du Quai 13 ! Tu peux rentrer chez toi. Il y a beaucoup de place, maintenant.', '{nom} a gagné ! Profite. Tu mangeras seul à Noël prochain.'],
   attente: ['Prenez votre temps. Les vers ne sont pas pressés.', 'J’entends vos cœurs. Il y en a un qui saute des battements.'],
-  salon: ['Quelqu’un connaît la sortie ?', 'J’ai signé quoi, exactement ?', 'Ça sent le poisson. Ou le cousin.', 'Je cours vite. Enfin, plus vite que toi.', 'Le survêtement, c’est obligatoire ?', 'Il me fixe, le monsieur en ciré.', 'Qui hérite, si je gagne pas ?'],
+  salon: ['Quelqu’un connaît la sortie ?', 'J’ai signé quoi, exactement ?', 'Ça sent le poisson. Ou le cousin.', 'Je cours vite. Enfin, plus vite que toi.', 'Le survêtement, c’est obligatoire ?', 'Il me fixe, le monsieur en rouge.', 'Qui hérite, si je gagne pas ?'],
 }
 const sac = new Map()
 /** Tire une réplique sans répéter tant que toutes ne sont pas passées. */

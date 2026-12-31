@@ -51,13 +51,13 @@ function pluie(W, n = 150, z = -3) { const g = new G.InstancedMesh(new G.BoxGeom
 const METIERS = { carre: '#f4fffa', triangle: '#f4fffa', rond: '#f4fffa' }, SIGNES = new Map(); let tour = 0
 function signe(k) {
   if (SIGNES.has(k)) return SIGNES.get(k); const cv = document.createElement('canvas'); cv.width = cv.height = 256; const x = cv.getContext('2d'); x.strokeStyle = '#fff'; x.lineWidth = 20; x.lineCap = x.lineJoin = 'round'; x.shadowColor = '#fff'; x.shadowBlur = 16; x.beginPath()
-  if (k === 'rond') { x.lineWidth = 15; x.arc(128, 128, 56, 0, 7); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; x.moveTo(128 + Math.cos(a) * 14, 128 + Math.sin(a) * 14); x.lineTo(128 + Math.cos(a) * 94, 128 + Math.sin(a) * 94) } }
-  else if (k === 'triangle') { x.moveTo(36, 128); x.quadraticCurveTo(104, 52, 172, 128); x.quadraticCurveTo(104, 204, 36, 128); x.moveTo(172, 128); x.lineTo(222, 84); x.lineTo(222, 172); x.closePath(); x.moveTo(82, 116); x.arc(80, 116, 3, 0, 7) }
-  else { x.arc(128, 52, 19, 0, 7); x.moveTo(128, 72); x.lineTo(128, 214); x.moveTo(82, 100); x.lineTo(174, 100); x.moveTo(44, 144); x.quadraticCurveTo(56, 212, 128, 214); x.quadraticCurveTo(200, 212, 212, 144) }
+  if (k === 'rond') x.arc(128, 128, 84, 0, 7)
+  else if (k === 'triangle') { x.moveTo(128, 40); x.lineTo(222, 200); x.lineTo(34, 200); x.closePath() }
+  else x.rect(52, 52, 152, 152)
   x.stroke(); const t = new G.CanvasTexture(cv), m = new G.MeshBasicMaterial({ map: t, color: METIERS[k], transparent: true, toneMapped: false, depthWrite: false }); SIGNES.set(k, m); return m
 }
 export function veilleur(W, o = {}) {
-  const g = W.group(o), P = (geo, c, q = {}) => W.mesh(geo, c, { ...q, parent: q.parent || g }), ROUGE = '#e9ad16', SOMBRE = '#a8740a', tissu = { roughness: .7 }, metier = o.metier || Object.keys(METIERS)[tour++ % 3], S = (r, a = 28, b = 20) => new G.SphereGeometry(r, a, b)
+  const g = W.group(o), P = (geo, c, q = {}) => W.mesh(geo, c, { ...q, parent: q.parent || g }), ROUGE = '#c01f35', SOMBRE = '#8d1526', tissu = { roughness: .7 }, metier = o.metier || Object.keys(METIERS)[tour++ % 3], S = (r, a = 28, b = 20) => new G.SphereGeometry(r, a, b)
   const membre = (a, b, r, c, parent) => { const A = new G.Vector3(...a), d = new G.Vector3(...b).sub(A), m = P(new G.CapsuleGeometry(r, d.length(), 6, 16), c, { parent, m: tissu }); m.position.copy(A).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(new G.Vector3(0, 1, 0), d.normalize()) }
   const jambes = [-1, 1].map(s => { const j = W.group({ x: s * .2, y: 1.12, parent: g }); membre([s * .03, -.76, 0], [0, 0, 0], .19, ROUGE, j); P(new G.CylinderGeometry(.17, .19, .3, 20), NOIR, { x: s * .03, y: -.93, parent: j }); P(S(.19), NOIR, { x: s * .03, y: -1.01, z: .1, parent: j }).scale.set(1, .55, 1.45); return j })
   P(new G.LatheGeometry([[.36, 1.08], [.4, 1.25], [.42, 1.5], [.5, 1.85], [.46, 2.02], [.26, 2.14], [0, 2.18]].map(p => new G.Vector2(...p)), 36), ROUGE, { m: { ...tissu, side: 2 } }).scale.z = .8
