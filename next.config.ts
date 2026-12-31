@@ -40,6 +40,8 @@ const nextConfig: NextConfig = {
       { source: "/magma/support", destination: "/magma/support.html" },
       // My Island Resort (ex Idle Island Empire, adresse gardée) : politique de confidentialité, page statique autonome.
       { source: "/idle-island-empire/privacy", destination: "/idle-island-empire/privacy.html" },
+      // Quai 13 (31/12/2026) : jeu de soirée, pages statiques de public/quai13/ (fabriquées par tools/en-ligne.mjs du jeu).
+      { source: "/quai13", destination: "/quai13/index.html" },
       // Lien unique du jeu : la page de secours (ordinateur, appareil inconnu).
       ...LIENS_JEU.map((source) => ({ source, destination: "/idle-ski-empire/get.html" })),
     ];

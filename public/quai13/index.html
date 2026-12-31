@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Quai 13 · Le jeu de soirée où presque tout le monde meurt</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10151d"><meta name="description" content="Un jeu de soirée gratuit pour 4 à 10 joueurs : l’écran de la télé et vos téléphones. Des jeux d’enfants, un seul survivant. Humour noir, pour adultes."><link rel="icon" href="data:,">
+<meta property="og:title" content="Quai 13"><meta property="og:description" content="Des jeux d’enfants. Un seul survivant. Gratuit, de 4 à 10 joueurs."><meta property="og:image" content="https://alisterflandrinck.fr/quai13/affiche.jpg">
+<style>
+@font-face{font-family:Titre;src:url(/quai13/fonts/titre.woff2)}@font-face{font-family:Texte;src:url(/quai13/fonts/texte.woff2)}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:#10151d;color:#f4efe2;font:22px/1.45 Texte,sans-serif}
+main{max-width:1060px;margin:auto;padding:max(28px,env(safe-area-inset-top)) 22px 48px}
+h1{font:400 clamp(76px,17vw,170px)/.9 Titre,sans-serif;margin:0}h1 b{color:#ff8a3a;font-weight:400}
+.sous{font:400 clamp(26px,4.4vw,40px)/1.2 Titre,sans-serif;margin:14px 0 26px}
+img{width:100%;height:auto;border-radius:18px;display:block;margin:0 0 28px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.deux{grid-template-columns:1fr}}
+section{background:#1b232e;border-radius:18px;padding:24px}h2{font:400 32px/1.15 Titre,sans-serif;margin:0 0 8px}p{margin:0 0 18px}
+a.b,button{display:block;width:100%;border:0;border-radius:14px;padding:18px;font:400 30px/1.1 Titre,sans-serif;text-align:center;text-decoration:none;color:#1a1206;background:#ffb02e;cursor:pointer}a.b:hover,button:hover{background:#ffc45c}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:3px}
+form{display:grid;gap:12px}input{width:100%;border:3px solid #435062;border-radius:14px;background:#10151d;color:#fff;padding:12px;font:400 36px/1.1 Titre,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:.18em}
+ol{margin:32px 0;padding-left:1.3em}li{margin:0 0 8px}.note{font-size:18px;color:#b4bdc9}
+</style></head><body><main>
+<h1>Quai <b>13</b></h1><p class="sous">Des jeux d’enfants. Un seul survivant.</p>
+<img src="/quai13/affiche.jpg" width="1920" height="1080" alt="Une épreuve de Quai 13 : les joueurs sur le quai, face à une poupée géante et aux gardes en ciré jaune">
+<div class="deux">
+<section><h2>Sur la télé ou l’ordinateur</h2><p>Ouvre la partie sur le grand écran, tout le monde le regarde.</p><a class="b" href="/quai13/tv.html">Créer une partie</a></section>
+<section><h2>Sur ton téléphone</h2><p>Scanne le QR code de la télé, ou tape son code.</p><form action="/quai13/jouer.html"><input name="c" aria-label="Code de la partie" placeholder="CODE" maxlength="5" minlength="5" required autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Rejoindre</button></form></section>
+</div>
+<ol><li>Soyez de 4 à 10, chacun avec son téléphone, de préférence sur le même wifi.</li><li>Une règle en images avant chaque épreuve : pas besoin d’être doué.</li><li>Tu perds, tu meurs. Puis tu reviens, un peu plus abîmé.</li></ol>
+<p class="note">Pour adultes : sang de dessin animé, humour noir et gros mots. Gratuit, sans compte et sans pub. Les prénoms restent sur la télé et les téléphones de la partie ; le service PeerJS sert seulement à mettre les appareils en contact, il voit donc leur adresse internet.</p>
+<p class="note"><a style="color:inherit" href="/mentions-legales">Mentions légales</a></p>
+</main></body></html>

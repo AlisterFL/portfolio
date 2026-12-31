@@ -1,0 +1,107 @@
+// Les règles en images : trois petites scènes animées par épreuve (télé et téléphones).
+// Une scène = [légende, genre ('' | 'ok' | 'non'), t => dessin SVG]. t = secondes ; le cadre fait 300 × 230, le sol est à y = 200.
+const P2 = Math.PI * 2, sin = Math.sin, abs = Math.abs, frac = x => x - Math.floor(x), lim = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x))
+const ryt = (t, T) => frac(t / T), pas = (k, a, b) => lim((k - a) / (b - a)) // pas : 0 avant a, 1 après b
+const R = (x, y, w, h, c, r = 6, o = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${o}/>`
+const O = (x, y, r, c, o = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${o}/>`
+const L = (P, c, e = 6, o = '') => `<polyline points="${P.map(p => p.join()).join(' ')}" fill="none" stroke="${c}" stroke-width="${e}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`
+const X = (x, y, t, f = 26, c = '#fff') => `<text x="${x}" y="${y}" font-family="Titre, sans-serif" font-size="${f}" text-anchor="middle" fill="${c}">${t}</text>`
+const G = (x, y, d, { s = 1, r = 0, o = 1 } = {}) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" opacity="${o}">${d}</g>`
+const SOL = R(0, 200, 300, 30, '#39424f', 0)
+/** Un joueur, pieds en (x, y). pose : debout, court, mort, assis, bras, peur. */
+function bon(x, y, { pose = 'debout', t = 0, s = 1, c = '#2f62b8', peau = '#f7c29b', r = 0, dos = false } = {}) {
+  if (pose === 'mort') return `<ellipse cx="${x}" cy="${y + 2}" rx="${46 * s}" ry="${8 * s}" fill="#a80516"/>` + bon(x + 34 * s, y - 8 * s, { s, c, peau, r: -90, pose: 'croix' })
+  const q = pose === 'court' ? sin(t * 13) : 0, h = pose === 'court' ? abs(q) * 4 : 0, haut = pose === 'bras' || pose === 'peur', dy = pose === 'assis' ? 12 : 0
+  const oeil = pose === 'croix' ? [-7, 7].map(k => L([[k - 3, -77], [k + 3, -71]], '#1b1e25', 2.5) + L([[k + 3, -77], [k - 3, -71]], '#1b1e25', 2.5)).join('') : [-7, 7].map(k => O(k, -74, pose === 'peur' ? 5 : 3.2, pose === 'peur' ? '#fff' : '#1b1e25') + (pose === 'peur' ? O(k, -74, 2, '#1b1e25') : '')).join('')
+  const bouche = pose === 'peur' ? `<ellipse cx="0" cy="-62" rx="5" ry="6" fill="#5a1414"/>` : pose === 'croix' ? L([[-5, -62], [5, -62]], '#5a1414', 2.5) : `<path d="M-6 -65 Q0 -58 6 -65" fill="none" stroke="#5a1414" stroke-width="2.6" stroke-linecap="round"/>`
+  const jambes = pose === 'assis' ? L([[-6, -26], [-14, -20], [-14, -4]], c, 10) + L([[6, -26], [14, -20], [14, -4]], c, 10) : L([[-6, -28], [-7 - q * 9, -3]], c, 10) + L([[6, -28], [7 + q * 9, -3]], c, 10)
+  const bras = haut ? L([[-13, -48], [-24, -70]], c, 8) + L([[13, -48], [24, -70]], c, 8) : L([[-13, -48], [-20 + q * 6, -28]], c, 8) + L([[13, -48], [20 + q * 6, -28]], c, 8)
+  return G(x, y - h + dy * 0, jambes + bras + R(-15, -54, 30, 30, c, 10) + L([[-15, -44], [-15, -32]], '#fff', 2.5) + L([[15, -44], [15, -32]], '#fff', 2.5) + O(0, -73, 19, peau) + `<path d="M-19 -76 A19 19 0 0 1 19 -76 Q0 -86 -19 -76" fill="#5a3422"/>` + (dos ? O(0, -73, 19, '#5a3422') : oeil + bouche), { s, r })
+}
+const garde = (x, y, { s = 1, tir = 0, sens = 1 } = {}) => G(x, y, L([[-6, -28], [-7, -3]], '#e9ad16', 11) + L([[6, -28], [7, -3]], '#e9ad16', 11) + R(-16, -56, 32, 34, '#e9ad16', 10) + O(0, -74, 20, '#e9ad16') + O(1, -73, 14, '#0c0e12') + `<path d="M1 -82V-64M-5 -77H7M-8 -71Q-6 -63 1 -63Q8 -63 10 -71" fill="none" stroke="#fff" stroke-width="2.4"/>` + G(0, 0, L([[4, -46], [24, -46]], '#e9ad16', 8) + R(20, -52, 24, 7, '#23272e', 2) + (tir ? O(52, -48, 9 * tir + 3, '#ffd36a') + O(52, -48, 5 * tir, '#fff') : ''), {}), { s }).replace(/^<g transform="([^"]+)"/, (m, a) => `<g transform="${a}${sens < 0 ? ' scale(-1 1)' : ''}"`)
+/** La poupée : de dos, ou retournée avec les yeux rouges. */
+const poupee = (x, y, vu, s = 1) => G(x, y, R(-9, -30, 7, 28, '#f6e6d8', 3) + R(3, -30, 7, 28, '#f6e6d8', 3) + `<path d="M-28 -26 L-13 -70 L13 -70 L28 -26 Z" fill="#1c2f66"/>` + R(-15, -84, 30, 20, '#f4f0e6', 6) + R(-15, -78, 30, 4, '#1c2f66', 0) + R(-15, -70, 30, 4, '#1c2f66', 0) + [-1, 1].map(k => L([[k * 24, -104], [k * 29, -78]], '#c8431f', 10)).join('') + O(0, -108, 25, '#c8431f') + (vu ? `<ellipse cx="0" cy="-103" rx="20" ry="19" fill="#f6e6d8"/>` + [-8, 8].map(k => O(k, -106, 6, '#2a0606') + O(k, -106, 3.8, '#ff1500')).join('') : '') + R(-15, -136, 30, 10, '#f4f0e6', 4) + O(0, -139, 6, '#c8431f'), { s })
+/** Le téléphone avec un gros bouton et le doigt qui appuie (k de 0 à 1). */
+const doigt = (x, y, k = 0) => G(x + 14 - k * 6, y + 30 - k * 14, L([[0, 0], [0, 34]], '#f7c29b', 22) + R(-13, 24, 26, 34, '#2f62b8', 5) + R(-6, -10, 12, 9, '#ffe6da', 4), { r: -14 })
+const tel = (x, y, dedans, { s = 1, fond = '#171b22' } = {}) => G(x, y, R(-52, -92, 104, 184, '#0b0d11', 16) + R(-45, -82, 90, 164, fond, 9) + dedans, { s })
+const bouton = (txt, k = 0, c = '#ff4a3d', f = 19) => R(-38, -56 + k * 5, 76, 112, k > .5 ? '#c5291d' : c, 14) + X(0, 6 + k * 5, txt, f) + (k > .6 ? `<circle r="${30 + k * 22}" fill="none" stroke="#fff" stroke-width="3" opacity="${1.4 - k}"/>` : '')
+const choixT = (L1, pris, c = ['#f2545b', '#3fa7f5', '#e0a820', '#3ccb7f']) => { const n = L1.length, col = n > 3 ? 2 : 1, h = 144 / Math.ceil(n / col); return L1.map((t, i) => { const w = 80 / col - 3, x = -40 + (i % col) * (w + 6), y = -72 + Math.floor(i / col) * h; return R(x, y, w, h - 8, c[i % 4], 9, pris === i ? 'stroke="#fff" stroke-width="5"' : '') + X(x + w / 2, y + h / 2 + 3, t, col > 1 ? 28 : 21) }).join('') }
+const bulle = (x, y, t, c = '#fff', e = '#15181e', f = 23) => { const w = t.length * f * .53 + 26; return R(x - w / 2, y - 24, w, 36, c, 14) + X(x, y + 3, t, f, e) }
+const note = (x, y, on) => X(x, y, on ? '♪' : '✕', 42, on ? '#ffc62e' : '#ff5a4a')
+const caisse = (x, y, s = 1, c = '#8a6038') => G(x, y, R(-20, -26, 40, 26, c, 4) + R(-22, -30, 44, 7, '#e8601c', 3), { s })
+const PIF = ['✊', '✋', '✌️'], C4 = ['#f2545b', '#3fa7f5', '#ffc93c', '#3ccb7f']
+/** Un garde tire, le joueur tombe (k de 0 à 1). */
+const execution = (k, x = 215) => garde(70, 200, { tir: k > .45 && k < .6 ? 1 : 0 }) + (k > .45 && k < .52 ? L([[126, 152], [x - 16, 152]], '#ffd36a', 3) : '') + bon(x, 200, { pose: k < .5 ? 'peur' : 'mort' })
+
+export const TUTOS = {
+  soleil: [
+    ['Reste appuyé pour courir', '', t => tel(75, 112, bouton('COURIR', 1)) + doigt(80, 118, 1) + SOL.replace('x="0"', 'x="140"') + bon(150 + ryt(t, 2.2) * 120, 200, { pose: 'court', t })],
+    ['« Soleil ! » : lâche tout !', 'ok', t => { const k = ryt(t, 3), v = k > .5; return SOL + poupee(238, 200, v) + bon(Math.min(130, 40 + k * 180), 200, { pose: v ? 'debout' : 'court', t }) + (v ? bulle(150, 40, 'SOLEIL !', '#ff5a3a', '#fff', 28) : X(150, 44, '1… 2… 3…', 28)) }],
+    ['Tu bouges encore ? Pan.', 'non', t => { const k = ryt(t, 3); return SOL + poupee(250, 200, true, .85) + garde(150, 200, { sens: -1, tir: k > .45 && k < .6 ? 1 : 0, s: .9 }) + bon(48, 200, { pose: k < .5 ? 'court' : 'mort', t }) }]],
+  biscuits: [
+    ['Ouvre la boîte', '', t => { const k = pas(ryt(t, 2.4), .4, .8); return tel(150, 112, O(0, 0, 38, '#e2b066') + G(k * 80, -k * 50, O(0, 0, 40, '#9fadbb') + O(0, 0, 32, '#b9c5d0'), { o: 1 - k, r: k * 90 }), { s: 1.05 }) + doigt(155, 118, 1 - k) }],
+    ['Suis le trait du doigt', 'ok', t => { const k = ryt(t, 4), P = Array.from({ length: 41 }, (_, i) => { const a = i / 40 * P2 - P2 / 4, q = i % 8 / 8, r = 56 * (1 - .5 * sin(q * Math.PI)); return [150 + Math.cos(a) * r, 108 + sin(a) * r] }), n = Math.floor(k * 41), p = P[Math.min(40, n)]; return O(150, 108, 86, '#e2b066') + L(P, '#a8742f', 7) + (n ? L(P.slice(0, n + 1), '#3fe08a', 8) : '') + doigt(p[0] - 5, p[1] - 8, 1) }],
+    ['Tu dérapes : il casse, tu meurs', 'non', t => { const k = ryt(t, 3), d = pas(k, .3, .45) * 10; return `<path d="M150 22 A76 76 0 0 0 150 174 L135 120 L160 95 Z" fill="#e2b066" transform="translate(${-d - 4} 8) rotate(${-d * .6} 150 100)"/><path d="M150 22 A76 76 0 0 1 150 174 L135 120 L160 95 Z" fill="#d6a052" transform="translate(${d} 8) rotate(${d * .6} 150 100)"/>` + (k > .35 ? bulle(150, 210, 'CRAC !', '#ff3b2a', '#fff', 26) : '') }]],
+  saut: [
+    ['Tape pour sauter', '', t => { const k = ryt(t, 1.4), p = k < .25 ? 1 : 0; return tel(75, 112, bouton('SAUTE !', p, '#ff4a3d', 17)) + doigt(80, 118, p) + SOL.replace('x="0"', 'x="140"') + bon(222, 200 - Math.max(0, sin(lim(k / .5) * Math.PI)) * 50, { pose: k < .5 ? 'bras' : 'debout' }) }],
+    ['Saute quand elle passe en bas', 'ok', t => { const a = t * P2 / 1.8, y = 130 + Math.cos(a) * 74, z = lim(Math.cos(a)); return SOL + bon(150, 200 - Math.max(0, z - .2) * 48, { pose: z > .2 ? 'bras' : 'debout' }) + `<path d="M12 130 Q150 ${y * 2 - 130} 288 130" fill="none" stroke="#e0bf85" stroke-width="8"/>` }],
+    ['Raté : tu tombes dans le vide', 'non', t => { const k = ryt(t, 2.6), d = pas(k, .3, .9); return R(0, 130, 110, 16, '#7a5534') + R(190, 130, 110, 16, '#7a5534') + bon(150, 128 + d * 190, { pose: 'peur', r: d * 160, s: .9 }) }]],
+  dalles: [
+    ['Prends un dossard', '', t => tel(150, 112, choixT(['1', '2', '3', '4'], Math.floor(ryt(t, 2.4) * 2) ? 2 : -1), { s: 1.05 }) + doigt(130, 142, ryt(t, 2.4) > .5 ? 1 : 0)],
+    ['À chaque rang : gauche ou droite', '', t => { const k = Math.floor(ryt(t, 2.4) * 2), g = [100, 200]; return [0, 1, 2].map(i => g.map(x => R(x - 42, 26 + i * 62, 84, 46, '#8fe0f5', 6, 'opacity=".55"')).join('')).join('') + bon(150, 222, { s: .75, dos: true }) + X(g[k], 188, k ? '➡️' : '⬅️', 38) }],
+    ['Une dalle tient, l’autre casse', 'non', t => { const k = pas(ryt(t, 2.6), .35, .85), v = k > 0; return R(20, 120, 110, 16, '#5fe39a') + bon(75, 120, { pose: 'bras' }) + (v ? [0, 1, 2, 3, 4].map(i => R(176 + i * 22, 122 + k * (90 + i * 13), 16, 9, '#8fe0f5', 2, `transform="rotate(${k * 200 + i * 40} ${184 + i * 22} ${126 + k * 100})"`)).join('') : R(170, 120, 110, 16, '#8fe0f5')) + bon(225, 120 + k * 210, { pose: v ? 'peur' : 'debout', r: k * 70 }) }]],
+  jacques: [
+    ['« Jacques a dit » : obéis vite !', 'ok', t => { const k = ryt(t, 2.4), s = k > .4 && k < .8; return SOL + bulle(150, 34, 'Jacques a dit : saute !', '#fff', '#15803d', 21) + bon(150, 200 - (s ? sin((k - .4) / .4 * Math.PI) * 46 : 0), { pose: s ? 'bras' : 'debout' }) }],
+    ['Pas « Jacques » ? Ne touche à rien', 'ok', t => SOL + bulle(150, 34, 'Vite, saute !', '#ffc62e', '#15181e', 24) + tel(80, 128, choixT(['⬅️', '➡️', '⬆️', '⬇️']), { s: .74 }) + X(80, 146, '🚫', 66) + bon(215, 200)],
+    ['2 erreurs : pan !', 'non', t => { const k = ryt(t, 3.4); return SOL + execution(k) + X(215, 60, k < .22 ? '❤️❤️' : k < .42 ? '❤️' : '💀', 34) }]],
+  chaises: [
+    ['La musique joue : on tourne', '', t => note(150, 48 + sin(t * 8) * 4, true) + `<ellipse cx="150" cy="150" rx="118" ry="52" fill="none" stroke="#e8601c" stroke-width="5" stroke-dasharray="12 10"/>` + caisse(120, 160) + caisse(180, 160) + [0, 1, 2].map(i => { const a = t * 1.6 + i * P2 / 3; return [sin(a), bon(150 + Math.cos(a) * 118, 160 + sin(a) * 46, { pose: 'court', t, s: .75, dos: sin(a) < 0, c: ['#2f62b8', '#2f8f6a', '#b0522a'][i] })] }).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('')],
+    ['Elle s’arrête : tape vite !', 'ok', t => { const k = ryt(t, 2.6), s = k > .4, p = s && k < .6 ? 1 : 0; return note(222, 56, !s) + tel(75, 112, bouton('ASSIS !', p, '#ff4a3d', 18)) + doigt(80, 118, p) + SOL.replace('x="0"', 'x="140"') + caisse(222, 200, 1.2) + bon(k > .6 ? 222 : 175, k > .6 ? 172 : 200, { pose: k > .6 ? 'assis' : 'debout', s: .9 }) }],
+    ['Le plus lent n’a pas de caisse', 'non', t => { const k = ryt(t, 2.8); return SOL + caisse(50, 200, 1.1) + bon(50, 174, { pose: 'assis', s: .85 }) + caisse(120, 200, 1.1) + bon(120, 174, { pose: 'assis', s: .85, c: '#2f8f6a' }) + bon(222, 200, { pose: k < .5 ? 'peur' : 'mort', c: '#b0522a' }) + (k > .45 && k < .55 ? O(222, 140, 22, '#ffd36a') : '') }]],
+  corde: [
+    ['Tape le plus vite possible', '', t => { const p = ryt(t, .26) < .5 ? 1 : 0; return tel(150, 112, bouton('TIRE !', p), { s: 1.05 }) + doigt(155, 118, p) + X(258, 100, '+' + Math.floor(ryt(t, 3) * 12 + 1), 40, '#ffc62e') }],
+    ['Les tapes de l’équipe s’additionnent', 'ok', t => { const d = sin(t * 5) * 5; return R(0, 160, 118, 70, '#3b444f', 0) + R(182, 160, 118, 70, '#3b444f', 0) + L([[20 + d, 122], [280 + d, 122]], '#d8b77c', 6) + R(146 + d, 116, 8, 28, '#ff3b1f', 2) + [30, 75].map(x => bon(x + d, 160, { r: -14, s: .85 })).join('') + [225, 270].map(x => bon(x + d, 160, { r: 14, s: .85, c: '#b0522a' })).join('') }],
+    ['L’équipe tirée tombe dans le vide', 'non', t => { const k = pas(ryt(t, 2.6), .25, .9); return R(0, 120, 118, 110, '#3b444f', 0) + R(182, 120, 118, 110, '#3b444f', 0) + bon(50, 120, { pose: 'bras', s: .85 }) + bon(90, 120, { pose: 'bras', s: .85 }) + bon(200 - lim(k * 3) * 50, 120 + Math.max(0, k - .2) * 230, { pose: 'peur', c: '#b0522a', s: .85, r: k * -120 }) + bon(250 - lim(k * 2.4) * 100, 120 + Math.max(0, k - .45) * 230, { pose: 'peur', c: '#b0522a', s: .85, r: k * -80 }) }]],
+  billes: [ // cacher, deviner, échanger
+    ['L’un cache 1 à 5 billes', '', t => { const k = pas(ryt(t, 3), .25, .55); return [0, 1, 2].map(i => O(105 + i * 45, 70 + k * 80, 17, '#ff8a3a')).join('') + X(150, 38, k < .5 ? '3 billes' : 'chut…', 28) + R(72, 134, 156, 66, '#f7c29b', 30) + X(150, 180, k > .8 ? '?' : '', 46, '#5a3422') }],
+    ['L’autre dit : pair ou impair ?', '', t => { const k = ryt(t, 4) < .5, b = (x, y, n) => Array.from({ length: n }, (_, i) => O(x + Math.floor(i / 2) * 22, y + (i % 2) * 24, 10, '#ff8a3a')).join(''); return R(8, 14, 284, 94, k ? '#2f6fb0' : '#39424f', 14) + X(76, 72, 'PAIR', 32) + b(160, 48, 2) + b(218, 48, 4) + R(8, 120, 284, 94, k ? '#39424f' : '#b0651c', 14) + X(68, 178, 'IMPAIR', 30) + b(135, 154, 1) + b(172, 154, 3) + b(229, 154, 5) }],
+    ['Juste : il les prend. Faux : il en donne autant', 'ok', t => { const k = ryt(t, 5), j = k < .5, q = pas(k % .5 * 2, .3, .75), x = j ? 190 - q * 85 : 105 + q * 85; return SOL + bon(60, 200, { pose: j === q > .7 && q > .7 ? 'bras' : 'debout', c: '#2f8f6a' }) + bon(240, 200, { pose: !j && q > .7 ? 'bras' : 'debout' }) + bulle(150, 42, j ? 'JUSTE !' : 'FAUX !', j ? '#1d8a52' : '#c4261d', '#fff', 30) + [0, 1, 2].map(i => O(x + (i - 1) * 20, 150 - sin(q * Math.PI) * 26, 9, '#ff8a3a')).join('') }]],
+  marelle: [
+    ['Choisis d’avancer de 1 à 4 cases', '', t => tel(150, 112, choixT(['1', '2', '3', '4'], ryt(t, 2.2) > .5 ? 2 : -1), { s: 1.05 }) + doigt(130, 142, ryt(t, 2.2) > .5 ? 1 : 0)],
+    ['Choix unique : tu avances !', 'ok', t => { const k = ryt(t, 2.8) * 4, n = Math.min(3, Math.floor(k)), q = k < 3 ? frac(k) : 0; return [0, 1, 2, 3].map(i => R(14 + i * 70, 176, 62, 34, 'none', 4, 'stroke="#f2ede0" stroke-width="4"')).join('') + bon(45 + (n + q) * 70, 196 - sin(q * Math.PI) * 36) }],
+    ['Même choix : personne ne bouge', 'non', t => { const d = sin(t * 26) * 2; return SOL + bulle(75, 72, '3', '#ff5a4a', '#fff', 40) + bulle(225, 72, '3', '#ff5a4a', '#fff', 40) + bon(75 + d, 200, { pose: 'peur' }) + bon(225 - d, 200, { pose: 'peur', c: '#2f8f6a' }) + X(150, 160, '⛔', 48) }]],
+  patate: [
+    ['Tu as la bombe ? Donne-la vite !', '', t => { const k = ryt(t, 1.8), b = (x, y) => O(x, y, 19, '#2a2638') + L([[x + 8, y - 17], [x + 16, y - 28]], '#e8cf9a', 4) + O(x + 17, y - 30, 5 + sin(t * 30) * 2, '#ffd23d'); return SOL + bon(60, 200, { pose: k < .3 ? 'peur' : 'debout' }) + bon(240, 200, { pose: k > .8 ? 'peur' : 'debout', c: '#2f8f6a' }) + b(60 + lim((k - .3) / .5) * 180, 160 - sin(lim((k - .3) / .5) * Math.PI) * 85) }],
+    ['Touche le nom de quelqu’un', 'ok', t => { const k = ryt(t, 2.2) > .5; return tel(150, 112, choixT(['Papy', 'Léa', 'Hugo'], k ? 1 : -1), { s: 1.05 }) + doigt(160, 116, k ? 1 : 0) }],
+    ['Elle explose sans prévenir', 'non', t => { const k = ryt(t, 2.8), e = pas(k, .5, .7); return SOL + bon(150, 200, { pose: k < .5 ? 'peur' : 'mort' }) + (k < .5 ? O(150, 166, 19, '#2a2638') + O(166, 138, 6 + sin(t * 30) * 2, '#ffd23d') : e < 1 ? O(150, 150, 30 + e * 80, '#ff8a2a', `opacity="${1 - e}"`) + O(150, 150, 14 + e * 50, '#ffe08a', `opacity="${1 - e}"`) : bulle(150, 60, 'BOUM !', '#ff3b2a', '#fff', 30)) }]],
+  ballon: [
+    ['Reste appuyé pour gonfler', '', t => { const k = ryt(t, 3); return tel(75, 112, bouton('GONFLER', 1, '#ff4a3d', 16)) + doigt(80, 118, 1) + O(215, 110, 16 + k * 52, '#3fa7f5') + L([[215, 126 + k * 52], [215, 205]], '#e8e2d0', 3) }],
+    ['Il tremble ? Lâche !', 'ok', t => { const d = sin(t * 48) * 5; return O(150 + d, 95, 66, '#ffc93c') + L([[150 + d, 160], [150, 210]], '#e8e2d0', 3) + bulle(150, 104, 'LÂCHE !', '#15181e', '#fff', 26) }],
+    ['Éclaté, ou le plus petit : pan.', 'non', t => { const k = ryt(t, 2.8) < .5; return k ? [0, 1, 2, 3, 4, 5, 6, 7].map(i => O(80 + Math.cos(i * .8) * 50, 90 + sin(i * .8) * 50, 9, '#f2545b')).join('') + X(80, 100, 'PAF !', 30) + X(80, 190, '💀', 40) + O(220, 95, 56, '#3ccb7f') + X(220, 190, '✔', 40, '#5fe39a') : O(80, 120, 18, '#f2545b') + X(80, 190, '💀', 40) + O(220, 95, 56, '#3ccb7f') + X(220, 190, '✔', 40, '#5fe39a') }]],
+  paille: [
+    ['Prends une paille : premier servi', '', t => tel(150, 112, choixT(['1', '2', '3', '4'], ryt(t, 2.4) > .5 ? 3 : -1), { s: 1.05 }) + doigt(176, 142, ryt(t, 2.4) > .5 ? 1 : 0)],
+    ['Longue : tu vis', 'ok', t => { const k = pas(ryt(t, 2.6), .2, .5); return [70, 110, 150, 190, 230].map((x, i) => R(x - 5, 108 - (i === 2 ? k * 90 : 0), 10, 110, '#e9c46a', 4)).join('') + R(40, 140, 220, 80, '#7a5534', 8) + R(34, 134, 232, 14, '#e8601c', 5) }],
+    ['Courte : pan.', 'non', t => { const k = pas(ryt(t, 2.6), .2, .5); return [70, 110, 150, 190, 230].map((x, i) => i === 2 ? R(x - 5, 108 - k * 80, 10, 44, '#e9c46a', 4) + R(x - 6, 142 - k * 80, 12, 10, '#d3172b', 3) : R(x - 5, 108, 10, 110, '#e9c46a', 4)).join('') + R(40, 140, 220, 80, '#7a5534', 8) + R(34, 134, 232, 14, '#e8601c', 5) + (k === 1 ? X(215, 80, '💀', 50) : '') }]],
+  pfc: [
+    ['Choisis ton signe', '', t => { const k = Math.floor(ryt(t, 2.4) * 3); return tel(150, 112, choixT(PIF, k), { s: 1.05 }) + doigt(168, 62 + k * 50, 1) }],
+    ['Tu bats la poupée, ou égalité : sauvé', 'ok', t => SOL + poupee(232, 200, true) + bon(62, 200, { pose: 'bras' }) + X(112, 72, ryt(t, 3) < .5 ? '✋' : '✊', 46) + X(172, 72, '✊', 46) + X(142, 116, ryt(t, 3) < .5 ? 'gagné' : 'égalité', 24, '#5fe39a')],
+    ['Elle te bat : tu meurs', 'non', t => { const k = ryt(t, 2.8); return SOL + poupee(232, 200, true) + bon(62, 200, { pose: k < .5 ? 'peur' : 'mort' }) + X(112, 72, '✌️', 46) + X(172, 72, '✊', 46) }]],
+  conteneurs: [
+    ['Regarde le nombre annoncé', '', t => X(150, 128, '3', 130 + sin(t * 5) * 10, '#ff8a3a') + X(150, 190, 'par conteneur !', 30)],
+    ['Mettez-vous exactement à 3', 'ok', t => { const k = ryt(t, 3), n = Math.min(3, Math.floor(k * 5)), f = pas(k, .66, .85); return SOL + R(60, 60, 180, 140, '#2f5a63', 4) + R(70, 72, 160, 128, '#101820', 2) + [0, 1, 2].slice(0, n).map(i => bon(100 + i * 50, 200, { s: .85, c: ['#2f62b8', '#2f8f6a', '#b0522a'][i] })).join('') + (f ? R(70, 72, 160, 128 * f, '#4d8794', 2) : '') + (n < 3 ? bon(20 + frac(k * 5) * 60, 200, { pose: 'court', t, s: .85 }) : f > .9 ? X(150, 150, '✔', 60, '#7dffb0') : '') }],
+    ['Dehors ou pas assez : pan.', 'non', t => SOL + execution(ryt(t, 2.8))]],
+  cachette: [
+    ['Choisis ta caisse en secret', '', t => { const k = pas(ryt(t, 2.4), .3, .6); return SOL + [60, 150, 240].map(x => caisse(x, 200, 1.9, '#7a5534')).join('') + (k < 1 ? bon(150, 200 - sin(k * Math.PI) * 60 - k * 10, { s: .9 * (1 - k * .6) }) : X(150, 186, '🤫', 34)) }],
+    ['Elle ouvre la caisse la plus pleine', 'non', t => { const k = pas(ryt(t, 3), .4, .6); return SOL + poupee(150, 112, k > 0, .72) + caisse(50, 200, 1.6, '#7a5534') + caisse(250, 200, 1.6, '#7a5534') + (k > 0 ? [122, 150, 178].map((x, i) => bon(x, 200, { pose: 'peur', s: .62, c: ['#2f62b8', '#2f8f6a', '#b0522a'][i] })).join('') : caisse(150, 200, 1.6, '#7a5534')) }],
+    ['Va là où les autres ne vont pas', 'ok', t => SOL + caisse(70, 200, 2, '#7a5534') + X(70, 190, '👥👥', 28) + caisse(225, 200, 2, '#7a5534') + bon(225, 160 + sin(t * 3) * 3, { s: .7, pose: 'bras' }) + caisse(225, 200, 2, '#7a5534')]],
+  lampes: [
+    ['Regarde les lampes s’allumer', '', t => { const k = Math.floor(ryt(t, 3.2) * 4), S = [0, 2, 1]; return C4.map((c, i) => O(48 + i * 68, 105, S[k] === i ? 33 : 27, c, S[k] === i ? 'stroke="#fff" stroke-width="7"' : 'opacity=".32"')).join('') }],
+    ['Refais la même suite', 'ok', t => { const k = Math.floor(ryt(t, 3.2) * 4), S = [0, 2, 1], q = S[k]; return tel(150, 118, [0, 1, 2].map(i => i < k + (k > 2 ? 0 : 1) ? O(-24 + i * 24, -62, 9, C4[S[i]]) : O(-24 + i * 24, -62, 9, '#39424f')).join('') + C4.map((c, i) => R(-40 + i % 2 * 42, -40 + Math.floor(i / 2) * 58, 38, 54, c, 9, q === i ? 'stroke="#fff" stroke-width="5"' : '')).join(''), { s: 1.05 }) + (q >= 0 ? doigt(130 + q % 2 * 44, 104 + Math.floor(q / 2) * 60, 1) : '') }],
+    ['Une erreur : pan.', 'non', t => SOL + execution(ryt(t, 2.8))]],
+}
+TUTOS.duel = TUTOS.billes
+/** Anime les cases `els` (éléments vides) avec les scènes du jeu k ; renvoie la fonction d'arrêt. */
+export function anime(els, k, choix = null) {
+  const S = TUTOS[k]; let on = true; const t0 = performance.now(); let av = 0
+  const f = () => { if (!on) return; const n = performance.now(); if (n - av > 38) { av = n; els.forEach((e, i) => { if (e.offsetParent !== null) e.innerHTML = `<svg viewBox="0 0 300 230">${S[choix ? choix() : i][2]((n - t0) / 1000)}</svg>` }) } requestAnimationFrame(f) }; f(); return () => { on = false }
+}
